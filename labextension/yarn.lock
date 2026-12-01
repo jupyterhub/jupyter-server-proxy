@@ -128,7 +128,7 @@ __metadata:
     prettier: ^3.0.3
     rimraf: ^6.1.3
     typescript: ~7.0.0
-    yarn-berry-deduplicate: ^7.1.0
+    yarn-berry-deduplicate: ^8.0.0
   languageName: unknown
   linkType: soft
 
@@ -2689,14 +2689,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pm-dedup-core@npm:2.3.1":
-  version: 2.3.1
-  resolution: "pm-dedup-core@npm:2.3.1"
+"pm-dedup-core@npm:3.0.0":
+  version: 3.0.0
+  resolution: "pm-dedup-core@npm:3.0.0"
   dependencies:
     picomatch: 4.0.7
     semver: 7.8.5
     tslib: ^2.8.1
-  checksum: 46a91f1d53a96aa2270efc16133434acffe9b6b58fbcd5ab159b5f90677afe0803519ab7d54bf7eb11f3c59778910ab73bcd32f3e835a51ce554317591380dae
+  checksum: 73d2b572d879c1b5be0cb68c2479d0fb18ae1e348e558444129e2b6fcf3f56c53a4719e5e59932f964ec9c28b737bdef62998373ee2d178ec982cab5d48e6c12
   languageName: node
   linkType: hard
 
@@ -3721,18 +3721,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yarn-berry-deduplicate@npm:^7.1.0":
-  version: 7.1.1
-  resolution: "yarn-berry-deduplicate@npm:7.1.1"
+"yarn-berry-deduplicate@npm:^8.0.0":
+  version: 8.0.0
+  resolution: "yarn-berry-deduplicate@npm:8.0.0"
   dependencies:
     "@yarnpkg/parsers": 3.1.0
-    pm-dedup-core: 2.3.1
+    pm-dedup-core: 3.0.0
     semver: 7.8.5
     tslib: ^2.8.1
   bin:
     yarn-berry-deduplicate: dist/bin/yarn-berry-deduplicate.js
     yarn-berry-why-duplicate: dist/bin/yarn-berry-why-duplicate.js
-  checksum: dc462c1321d865673979a621647257d03bb35846324e2c6e98a565fa1a501559df496c0817c2bf465ebcf77fb91fbc7e541c5d8ddd3c349c980d60bcc3b488e7
+  checksum: e45829d3d6aa5e8663d5a69024c205ad8f0170b366b04916243c35b5393bc5efc2c524b12241253f684884f91908ef0ce86365b8fc18f9e90f390c2c437e5ad7
   languageName: node
   linkType: hard
 
