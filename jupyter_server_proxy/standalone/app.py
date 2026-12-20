@@ -14,6 +14,7 @@ from tornado import httpclient, httpserver, ioloop, web
 from tornado.web import RedirectHandler
 from traitlets.traitlets import Bool, Int, Unicode, default, validate
 
+from .._version import __version__
 from ..config import ServerProcess
 from .activity import start_activity_update
 from .proxy import make_standalone_proxy
@@ -21,6 +22,7 @@ from .proxy import make_standalone_proxy
 
 class StandaloneProxyServer(JupyterApp, ServerProcess):
     name = "jupyter-standalone-proxy"
+    version = __version__
     description = """
     Wrap an arbitrary web service so it can be used in place of 'jupyterhub-singleuser' 
     in a JupyterHub setting. 

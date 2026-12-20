@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from tornado import testing
 
+from jupyter_server_proxy import __version__
 from jupyter_server_proxy.standalone import StandaloneProxyServer
 
 """
@@ -34,6 +35,14 @@ def test_address_and_port_with_address_and_port(monkeypatch):
 
     assert proxy_server.address == "localhost"
     assert proxy_server.port == 7777
+
+
+def test_version_flag(capsys):
+    with pytest.raises(SystemExit) as exc:
+        StandaloneProxyServer().initialize(["--version"])
+
+    assert exc.value.code == 0
+    assert capsys.readouterr().out.strip() == __version__
 
 
 class _TestStandaloneBase(testing.AsyncHTTPTestCase):
