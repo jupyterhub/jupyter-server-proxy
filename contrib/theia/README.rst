@@ -72,3 +72,20 @@ Installing Theia
    .. code:: bash
 
       export PATH="$(pwd)/node_modules/.bin:${PATH}"
+
+
+Choosing a workspace
+====================
+
+Theia normally opens the current directory. If the application is installed
+in one directory and the notebook's files are mounted elsewhere, set
+``JUPYTER_THEIA_WORKSPACE`` in the Jupyter server's environment before
+starting Jupyter:
+
+.. code:: bash
+
+   export JUPYTER_THEIA_WORKSPACE=/home/node/workspace
+
+The launcher passes this directory to ``theia start`` as its workspace
+argument. It does not change the process's working directory, so Theia
+can still find its installed application files.
