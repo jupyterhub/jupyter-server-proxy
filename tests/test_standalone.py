@@ -5,11 +5,22 @@ from pathlib import Path
 import pytest
 from tornado import testing
 
+from jupyter_server_proxy import __version__
 from jupyter_server_proxy.standalone import StandaloneProxyServer
 
 """
 Test if address and port are identified correctly
 """
+
+
+def test_version(capsys):
+    assert StandaloneProxyServer().version == __version__
+
+    with pytest.raises(SystemExit) as exc_info:
+        StandaloneProxyServer.launch_instance(["--version"])
+
+    assert exc_info.value.code == 0
+    assert __version__ in capsys.readouterr().out
 
 
 def test_address_and_port_with_http_address(monkeypatch):
