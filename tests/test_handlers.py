@@ -1,3 +1,4 @@
+from types import SimpleNamespace
 from unittest import mock
 
 from tornado.websocket import WebSocketClosedError
@@ -37,3 +38,25 @@ def test_client_message_after_backend_closed():
     handler.ws.write_message.side_effect = WebSocketClosedError()
     handlers.ProxyHandler.on_message(handler, "hello")
     handler.close.assert_called_once_with()
+
+
+def test_port_probe_falls_back_to_loopback():
+    """Free-port discovery retries on loopback when wildcard bind is denied."""
+    handler = SimpleNamespace(
+        requested_unix_socket=False,
+        requested_port=0,
+        state={},
+    )
+    sock = mock.MagicMock()
+    sock.__enter__.return_value = sock
+    sock.bind.side_effect = [PermissionError(1, "Operation not permitted"), None]
+    sock.getsockname.return_value = ("127.0.0.1", 12345)
+
+    with mock.patch.object(handlers.socket, "socket", return_value=sock):
+        port = handlers.SuperviseAndProxyHandler.port.fget(handler)
+
+    assert port == 12345
+    assert sock.bind.call_args_list == [
+        mock.call(("", 0)),
+        mock.call(("127.0.0.1", 0)),
+    ]

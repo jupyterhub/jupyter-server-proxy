@@ -957,10 +957,14 @@ class SuperviseAndProxyHandler(NamedLocalProxyHandler):
             if self.requested_port:
                 self.state["port"] = self.requested_port
             else:
-                sock = socket.socket()
-                sock.bind(("", self.requested_port))
-                self.state["port"] = sock.getsockname()[1]
-                sock.close()
+                with socket.socket() as sock:
+                    try:
+                        sock.bind(("", self.requested_port))
+                    except OSError:
+                        # Some hardened hosts forbid wildcard binds (EPERM).
+                        # The backend is local, so a loopback probe is enough.
+                        sock.bind(("127.0.0.1", self.requested_port))
+                    self.state["port"] = sock.getsockname()[1]
 
         return self.state["port"]
 
